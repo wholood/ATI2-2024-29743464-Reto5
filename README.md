@@ -2,14 +2,6 @@
 
 Este repositorio contiene el resultado práctico del Laboratorio #3 y el **Reto 5** de la materia *Aplicaciones con Tecnología de Internet II*. La práctica consiste en la implementación de una API REST para la gestión de Categorías, construida bajo la metodología **TDD (Test Driven Development)** y asegurando la calidad del código mediante pruebas unitarias con **JUnit 5** y **Mockito**.
 
-## 📑 Resumen Técnico
-
-* **Framework:** Spring Boot 3.x 
-* **Lenguaje:** Java 17/21 
-* **Gestor de Construcción:** Gradle 8.11 
-* **Testing:** JUnit 5 (Jupiter), Mockito y JaCoCo para cobertura. 
-* **Arquitectura:** MVC (Modelo - Vista - Controlador) separando capas de Servicio y Controlador. 
-
 ## 🚀 Objetivos Alcanzados
 
 1.  **Metodología TDD:** Se aplicó el ciclo *Red-Green-Refactor*, escribiendo primero las pruebas fallidas y luego implementando la lógica necesaria para aprobarlas, garantizando que el código cumpla estrictamente con los requerimientos. 
@@ -43,6 +35,7 @@ Siguiendo la línea de mejora continua del laboratorio, se proponen las siguient
 * [ ] **CI/CD:** Configurar un pipeline básico (ej. GitHub Actions) que ejecute `./gradlew test` en cada push.
 
 ---
+En este repositorio encontrará el archivo .pdf con las capturas de pantalla del laboratorio 2 y 3
 ### Mis contactos:
 
 **Email:** eri.reisf@gmail.com
