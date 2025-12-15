@@ -5,28 +5,17 @@ plugins {
     id 'jacoco'
 }
 
-group = 'org.example'
+group = 'com.lab4' // Ajustado al paquete que usas
 version = '0.0.1-SNAPSHOT'
-description = 'Demo project for Spring Boot'
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(17)
     }
 }
 
 repositories {
     mavenCentral()
-}
-
-dependencies {
-    implementation 'org.springframework.boot:spring-boot-starter-web'
-
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-
-    testImplementation 'org.mockito:mockito-junit-jupiter:4.0.0'
 }
 
 tasks.named('test') {
@@ -35,13 +24,27 @@ tasks.named('test') {
 
 test {
     useJUnitPlatform()
-    finalizedBy jacocoTestReport // Genera el reporte después de los tests
+    finalizedBy jacocoTestReport
 }
 
 jacocoTestReport {
-    dependsOn test // Requiere que los tests corran antes
+    dependsOn test
     reports {
         xml.required = true
-        html.required = true // Queremos el reporte visual en HTML
+        html.required = true
     }
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok:1.18.24'
+    annotationProcessor 'org.projectlombok:lombok:1.18.24'
+}
+
+springBoot {
+    mainClass = 'com.lab4.Main'
 }
