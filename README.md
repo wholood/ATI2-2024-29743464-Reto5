@@ -1,41 +1,34 @@
-# Laboratorio #3: TDD y Pruebas Unitarias con Spring Boot (Reto 5)
+# Laboratorio #4: Reutilización, Refactorización y CI/CD con Azure (Reto 10) (Reto 5)
 
-Este repositorio contiene el resultado práctico del Laboratorio #3 y el **Reto 5** de la materia *Aplicaciones con Tecnología de Internet II*. La práctica consiste en la implementación de una API REST para la gestión de Categorías, construida bajo la metodología **TDD (Test Driven Development)** y asegurando la calidad del código mediante pruebas unitarias con **JUnit 5** y **Mockito**.
+Este repositorio contiene el resultado práctico del Laboratorio #4 y el Reto 10 de la materia Aplicaciones con Tecnología de Internet II. La práctica se enfoca en la reutilización de código, la refactorización para separar responsabilidades (Patrón Controlador-Servicio) y la implementación de un flujo de Integración y Despliegue Continuo (CI/CD) utilizando GitHub Actions y Azure App Service.
+##  Objetivos Alcanzados
 
-## 🚀 Objetivos Alcanzados
+1.  **Refactorización y Arquitectura Limpia::** Se separó la lógica de negocio de la capa de presentación. Ahora CategoryController delega la lógica compleja a CategoryService. Se estandarizaron las rutas REST incluyendo el prefijo /api para mejorar la organización y escalabilidad.
+2.  **Automatización (CI/CD) con GitHub Actions::** Se configuró un pipeline de Integración Continua (CI) que compila el proyecto y ejecuta las pruebas unitarias automáticamente en cada push. 
+3.  **Gestión de Dependencias y Build:** Actualización de build.gradle para incluir Lombok (reducción de código repetitivo) y configuración explícita del Toolchain de Java 17.
 
-1.  **Metodología TDD:** Se aplicó el ciclo *Red-Green-Refactor*, escribiendo primero las pruebas fallidas y luego implementando la lógica necesaria para aprobarlas, garantizando que el código cumpla estrictamente con los requerimientos. 
-2.  **Aislamiento de Componentes (Mocking):** Se implementaron "Dobles de prueba" (Mocks) utilizando `Mockito` para aislar el controlador del servicio, permitiendo probar la lógica de la capa web sin depender de la implementación real del negocio. 
-3.  **Cobertura de Código:** Se verificó la efectividad de las pruebas mediante reportes de cobertura (Jacoco/IntelliJ Coverage), asegurando que tanto los caminos exitosos como las validaciones de datos (ID, Nombre, Descripción) estén cubiertos.
+##  Lecciones Aprendidas y Tips
 
-## 💡 Lecciones Aprendidas y Tips
+Durante la migración y configuración del entorno para el Reto 10, surgieron desafíos técnicos importantes. A continuación, las soluciones aplicadas:
 
-Durante el desarrollo del reto se presentaron desafíos técnicos específicos. A continuación, comparto las soluciones a los problemas más críticos para referencia futura:
-
-### 1. Configuración de Mockito y JUnit 5
-* **Problema:** Error `NotAMockException` o `NullInsteadOfMockException` al ejecutar los tests.
-* **Causa:** Intentar instanciar manualmente los servicios con `new CategoryService()` mientras se usaba la anotación `@Mock`.
+### 1. Error de Toolchain en Gradle 8+
+* **Problema:** Error `Toolchain download repositories have not been configured` al intentar compilar con Java 17, ya que Gradle no sabía de dónde descargarlo.
 * **Solución:**
-    * **No usar `new`:** Dejar que Mockito gestione la creación de objetos.
-    * **Anotación Clave:** Es obligatorio decorar la clase de test con `@ExtendWith(MockitoExtension.class)` para que las anotaciones `@Mock` e `@InjectMocks` funcionen.
-    * **Inyección:** Usar `@InjectMocks` en el controlador (`sut`) para que Mockito inyecte automáticamente el servicio mockeado.
+    * **Se agregó el plugin `foojay-resolver-convention` en el archivo `settings.gradle` (no en `build.gradle`) para permitir la descarga automática de JDKs.
+    
+    * `plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
+}`
 
-### 2. Entorno de Red y Gradle
-* **Problema:** Fallo en la descarga de dependencias o del Toolchain de Java durante el build.
-* **Solución:** Debido a restricciones de red locales, fue necesario **activar una VPN** para permitir que Gradle descargara la distribución correcta (8.11-rc-1) y las librerías de Maven Central.
-
-### 3. Verificación de Resultados
-* **Tip:** No confiar solo en la consola. Es vital revisar el reporte HTML generado en `build/reports/tests/test/index.html` para tener una visión gráfica de qué pruebas pasaron y el porcentaje de éxito. 
-
-## ✅ TODO (Mejoras Futuras)
+## TODO (Mejoras Futuras)
 
 Siguiendo la línea de mejora continua del laboratorio, se proponen las siguientes actividades:
 
-* [ ] **Manejo de Excepciones:** Implementar un `@ControllerAdvice` para manejar errores HTTP de forma global y testearlos unitariamente.
-* [ ] **CI/CD:** Configurar un pipeline básico (ej. GitHub Actions) que ejecute `./gradlew test` en cada push.
-
+* [ ] **Manejo Global de Excepciones**: Implementar @ControllerAdvice para capturar errores y devolver respuestas JSON estandarizadas (ej. 404 si no existe una categoría).
+* [ ] **Pruebas de Integración:** Agregar tests que verifiquen el flujo completo desde el controlador hasta el servicio (usando @SpringBootTest).
+* [ ] **Seguridad:** Implementar Spring Security para proteger los endpoints /api mediante autenticación básica o JWT.
 ---
-En este repositorio encontrará el archivo .pdf con las capturas de pantalla del laboratorio 2 y 3
+En este repositorio encontrará los archivos fuente, la configuración del pipeline `(.github/workflows)` y el PDF con las evidencias del laboratorio.
 ### Mis contactos:
 
 **Email:** eri.reisf@gmail.com
